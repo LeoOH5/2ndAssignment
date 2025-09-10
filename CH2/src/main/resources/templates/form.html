@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <title>나를 소개합니다</title>
+    <style>
+        :root { --card-w: 860px; }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 48px 20px;
+            background: #0f1216;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+            color: #111;
+        }
+        .wrap {
+            max-width: var(--card-w);
+            margin: 0 auto;
+            background: #f6fbff;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 10px 40px rgba(0,0,0,.25);
+        }
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 28px;
+            border: 1px solid #e9eef3;
+            box-shadow: 0 4px 16px rgba(15,18,22,.06);
+        }
+        h1 {
+            margin: 0 0 18px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: 700;
+            color: #111926;
+        }
+        .grid { display: grid; gap: 16px; }
+        label {
+            display: block;
+            margin: 8px 0 6px;
+            color: #334155;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            height: 42px;
+            border: 1px solid #e5eaf0;
+            border-radius: 8px;
+            padding: 0 12px;
+            background: #fff;
+            outline: none;
+            font-size: 15px;
+            transition: border-color .15s, box-shadow .15s;
+        }
+        input::placeholder { color: #9aa7b2; }
+        input:focus, select:focus {
+            border-color: #94c5ff;
+            box-shadow: 0 0 0 3px rgba(100,149,237,.15);
+        }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .actions { margin-top: 18px; }
+        button[type="submit"] {
+            width: 100%;
+            height: 44px;
+            border: 0;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: .2px;
+            background: #5a6a78;
+            color: #fff;
+            cursor: pointer;
+            transition: filter .15s, transform .02s;
+        }
+        button[type="submit"]:hover { filter: brightness(1.05); }
+        button[type="submit"]:active { transform: translateY(1px); }
+        .subtle { color: #64748b; font-size: 12px; margin-top: 4px; }
+        .color-chip {
+            display:inline-block; width: 18px; height:18px; border-radius: 50%;
+            border: 1px solid rgba(0,0,0,.08); vertical-align: -3px; margin-left: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>📝 나를 소개합니다</h1>
+    <div class="card">
+        <form th:action="@{/profile}" th:object="${form}" method="post" class="grid">
+
+            <div>
+                <label for="name">이름</label>
+                <input id="name" type="text" th:field="*{name}" placeholder="예: 오정빈" required>
+            </div>
+
+            <div class="row">
+                <div>
+                    <label for="age">나이</label>
+                    <input id="age" type="number" th:field="*{age}" min="0" placeholder="예: 23" required>
+                </div>
+                <div>
+                    <label for="mbti">MBTI</label>
+                    <input id="mbti" type="text" th:field="*{mbti}" placeholder="예: INFP" style="text-transform:uppercase;">
+                    <div class="subtle">* 영문 4자 (대/소문자 관계없이 처리)</div>
+                </div>
+            </div>
+
+            <div>
+                <label for="favoriteFood">좋아하는 음식</label>
+                <input id="favoriteFood" type="text" th:field="*{favoriteFood}" placeholder="예: 마라탕">
+            </div>
+
+            <div>
+                <label for="favoriteColor">좋아하는 색상</label>
+
+                <select id="favoriteColor" th:field="*{favoriteColor}">
+                    <option value="#ffd166">노랑</option>
+                    <option value="#ef4444">빨강</option>
+                    <option value="#fb923c">주황</option>
+                    <option value="#22c55e">초록</option>
+                    <option value="#3b82f6">파랑</option>
+                    <option value="#1e293b">남색</option>
+                    <option value="#8b5cf6">보라</option>
+                    <option value="#ec4899">핑크</option>
+                    <option value="#111827">검정</option>
+                    <option value="#ffffff">흰색</option>
+                </select>
+
+            </div>
+
+            <div class="actions">
+                <button type="submit">제출</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

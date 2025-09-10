@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <title>입력 결과</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 48px 20px;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background: rgba(255,255,255,.75);
+            backdrop-filter: blur(4px);
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 10px 40px rgba(0,0,0,.25);
+        }
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 24px;
+            border: 1px solid rgba(17,24,39,.08);
+            box-shadow: 0 8px 24px rgba(15,18,22,.06);
+        }
+        h1 { margin: 0 0 18px; text-align: center; font-size: 26px; }
+        ul { margin: 12px 0 0; padding: 0 0 0 18px; line-height: 1.9; }
+        .intro { margin-top: 18px; font-size: 18px; font-weight: 600; }
+        .actions { margin-top: 20px; text-align: center; }
+        a.btn {
+            display:inline-block; padding: 10px 16px; border-radius: 8px;
+            background: #111827; color: #fff; text-decoration: none; font-weight: 700;
+        }
+        .pill {
+            display:inline-block; padding: 2px 8px; border-radius: 999px;
+            background: rgba(17,24,39,.06);
+            border: 1px solid rgba(17,24,39,.08);
+            margin-left: 6px;
+        }
+    </style>
+</head>
+<body th:style="|background-color: ${form.favoriteColor} ?: '#f6fbff';|">
+<div class="container">
+    <h1>결과</h1>
+    <div class="card">
+        <ul>
+            <li>이름: <span th:text="${form.name}">name</span></li>
+            <li>나이: <span th:text="${form.age}">age</span></li>
+            <li>
+                MBTI:
+                <span th:text="${form.mbti}">INFP</span>
+                <span class="pill" th:text="${emoji}">🙂</span>
+            </li>
+            <li>좋아하는 음식: <span th:text="${form.favoriteFood}">food</span></li>
+            <li>
+                좋아하는 색상:
+                <span th:text="${form.favoriteColor}">#ffffff</span>
+                <span class="pill" th:style="|background:${form.favoriteColor}; color:#000; border-color:rgba(0,0,0,.15);|">&nbsp;&nbsp;&nbsp;</span>
+            </li>
+        </ul>
+
+        <p class="intro"
+           th:text="|안녕하세요, 저는 ${form.name}이고 ${form.age}살입니다. MBTI는 ${form.mbti}${emoji}, 좋아하는 음식은 ${form.favoriteFood}, 좋아하는 색은 ${form.favoriteColor} 입니다.|">
+            한 줄 자기소개
+        </p>
+
+        <div class="actions">
+            <a class="btn" th:href="@{/profile/new}">다시 입력하기</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>자기소개 결과 화면</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    />
+    <style>
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        background-color: #f8f9fa;
+      }
+      .card {
+        border: none;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        border-radius: 0.5rem;
+      }
+      .list-group-item {
+        border-left: 3px solid #007bff;
+        margin-bottom: 0.25rem;
+        border-radius: 0.25rem;
+      }
+      .list-group-item:hover {
+        background-color: #e3f2fd;
+      }
+    </style>
+  </head>
+  <body class="container py-4">
+    <h1 class="mb-3">결과</h1>
+
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">자기소개 결과</h5>
+        <p class="card-text">
+          <strong th:text="${name}">이름</strong>님은
+          <strong th:text="${age}">나이</strong>살의
+          <strong th:text="${mbti}">MBTI</strong> 성격을 가진 분입니다.
+        </p>
+
+        <h6 class="mt-3">좋아하는 음식</h6>
+        <ul
+          class="list-group list-group-flush"
+          th:if="${foods != null and #lists.size(foods) > 0}"
+        >
+          <li
+            class="list-group-item"
+            th:each="food : ${foods}"
+            th:text="${food}"
+          >
+            음식
+          </li>
+        </ul>
+        <p
+          class="text-muted"
+          th:if="${foods == null or #lists.size(foods) == 0}"
+        >
+          좋아하는 음식이 없습니다.
+        </p>
+      </div>
+    </div>
+
+    <p class="mt-3">
+      <a th:href="@{/profile/new}" class="btn btn-secondary"
+        >입력으로 돌아가기</a
+      >
+    </p>
+  </body>
+</html>
